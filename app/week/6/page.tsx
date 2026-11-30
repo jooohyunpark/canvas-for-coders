@@ -107,9 +107,9 @@ export default function Week6Page() {
           <p>
             Because <code>{"<Html>"}</code> renders a real DOM element, you can
             use a button’s click event to drive the scene. It works like any
-            React control: clicking updates state, and any mesh reading that
-            state re-renders to match: new positions, new rotations, a shuffled
-            layout.
+            React control: clicking updates state, and every mesh that reads
+            that state re-renders to match, whether that means new positions,
+            new rotations, or a shuffled layout.
           </p>
           <CodeBlock
             code={`function Scene() {
@@ -153,10 +153,11 @@ export default function Week6Page() {
             <Link href="https://drei.docs.pmnd.rs/controls/scroll-controls">
               <code>{"<ScrollControls>"}</code>
             </Link>{" "}
-            makes the area around the canvas scrollable, <code>pages</code>{" "}
-            tall, and <code>useScroll</code> tells you where you are in it. Read
-            it inside <code>useFrame</code>, and the animation follows the
-            scroll instead of a clock.
+            makes the canvas container scrollable, with <code>pages</code>{" "}
+            setting how many viewports tall it is, and <code>useScroll</code>{" "}
+            reports how far you’ve scrolled. Read it inside{" "}
+            <code>useFrame</code>, and the animation follows the scroll instead
+            of the clock.
           </p>
           <CodeBlock
             code={`import { ScrollControls, useScroll } from "@react-three/drei"
@@ -189,11 +190,12 @@ function ScrollCamera() {
             lang="jsx"
           />
           <p>
-            <code>offset</code> is the whole scroll as 0 to 1. To stage one move
-            inside it, <code>range(from, distance)</code> gives 0 to 1 across a
-            slice, <code>curve</code> ramps the same slice up and back down, and{" "}
-            <code>visible</code> is a boolean for skipping work. Below, the
-            doors stay put and the scroll moves the camera.
+            <code>offset</code> maps the whole scroll from 0 to 1. To stage a
+            single move within it, <code>range(from, distance)</code> goes from
+            0 to 1 across a slice, <code>curve</code> ramps the same slice up
+            and back down, and <code>visible</code> returns a boolean you can
+            use to skip work. Below, the doors stay in place while the scroll
+            moves the camera.
           </p>
           <Block>
             <ScrollScene />
@@ -201,15 +203,15 @@ function ScrollCamera() {
 
           <H3>Scrolling scenes and HTML together</H3>
           <p>
-            <code>useScroll</code> lets you react to the scroll.{" "}
+            <code>useScroll</code> lets you respond to the scroll.{" "}
             <Link href="https://drei.docs.pmnd.rs/controls/scroll-controls">
               <code>{"<Scroll>"}</code>
             </Link>{" "}
-            does the moving for you: whatever sits inside travels with the
+            handles the movement for you: anything inside it travels with the
             scroll, so meshes placed a viewport apart arrive one at a time. Add{" "}
-            <code>html</code> and you get a second track, this one real DOM,
-            moving at the same speed. That’s how you keep copy beside the object
-            it describes.
+            <code>html</code> and you get a second track of real DOM, moving at
+            the same speed. That’s how you keep copy alongside the object it
+            describes.
           </p>
           <CodeBlock
             code={`import { Scroll, ScrollControls } from "@react-three/drei"
@@ -246,9 +248,10 @@ function ScrollCamera() {
             <ScrollHtmlScene />
           </Block>
           <p>
-            Keep in mind that this scroll lives in the container, not the
-            document, so your page can’t drive it. Give a scroll-driven scene
-            the whole screen, or accept a second scroll area inside the page.
+            Keep in mind that this scroll belongs to the container, not the
+            document, so the page’s own scroll won’t drive it. Either give a
+            scroll-driven scene the full viewport, or accept a second scroll
+            area within the page.
           </p>
 
           <H2>Physics</H2>
@@ -306,7 +309,7 @@ function Scene() {
             <code>debug</code> to <code>{"<Physics>"}</code> to draw them.
           </p>
           <p>
-            In the example below, dropping a letter is just a normal React state
+            In the example below, dropping a letter is an ordinary React state
             update: mounting a <code>{"<RigidBody>"}</code> hands it off to
             gravity.
           </p>
@@ -316,10 +319,9 @@ function Scene() {
 
           <H2>Wrapping up</H2>
           <p>
-            That’s the last of the material. What you have now is enough to
-            build the thing you sketched back in Week 1: a scene, a reason to
-            look at it, and a way to make it interactive. Keep making, and keep
-            sharing what you build. I can’t wait to see where these go.
+            That’s the last of the material. You now have everything you need to
+            bring your own ideas to life. Keep experimenting, and keep sharing
+            what you make. I’m looking forward to seeing where your projects go.
           </p>
 
           <hr />
@@ -335,7 +337,7 @@ function Scene() {
             <li>
               Walk us through your approach, what you learned, and where you’re
               taking it next. We care more about your process than the finished
-              thing.
+              product.
             </li>
             <li>
               Drop a link to your project and documentation in the comments.

@@ -18,7 +18,7 @@
     "@codesandbox/sandpack-react": "^2.20.0",
     "@react-spring/three": "^10.1.2",
     "@react-three/drei": "^10.7.9",
-    "@react-three/fiber": "^9.8.2",
+    "@react-three/fiber": "9.7.0",
     "@react-three/rapier": "^2.2.0",
     "@vercel/analytics": "^2.0.1",
     "class-variance-authority": "^0.7.1",

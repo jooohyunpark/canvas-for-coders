@@ -30,9 +30,9 @@ export default function Week6Page() {
             <Link href="https://drei.docs.pmnd.rs/abstractions/text">
               <code>{"<Text>"}</code>
             </Link>{" "}
-            renders text as real geometry in the scene. It stays crisp at any
-            distance, and you position, rotate, and light it like any mesh. For
-            type with real depth,{" "}
+            renders text as a flat mesh in the scene. It stays crisp at any
+            distance, and you position, rotate, and scale it like any other
+            mesh. For type with real depth,{" "}
             <Link href="https://drei.docs.pmnd.rs/abstractions/text3d">
               <code>{"<Text3D>"}</code>
             </Link>{" "}
@@ -49,7 +49,7 @@ export default function Week6Page() {
   anchorY="middle"
   color="#ffffff"
 >
-  canvas
+  Canvas for coders
 </Text>`}
             lang="jsx"
           />
@@ -90,9 +90,9 @@ export default function Week6Page() {
             Three props do most of the work: <code>center</code> anchors by the
             middle instead of the top-left, <code>distanceFactor</code> scales
             the element with distance, and <code>occlude</code> lists the meshes
-            that can hide it, fading it out when the anchor passes behind one.
-            Below, the label rides a marker orbiting the sphere and drops away
-            each time it swings behind.
+            that can hide it when the anchor passes behind one. Below, the label
+            rides a marker orbiting the sphere and disappears each time it
+            swings behind.
           </p>
           <Block>
             <HtmlScene />
@@ -106,10 +106,10 @@ export default function Week6Page() {
           <H3>Interacting with an HTML button</H3>
           <p>
             Because <code>{"<Html>"}</code> renders a real DOM element, you can
-            use a button’s click event to drive the scene. It works like any
-            React control: clicking updates state, and every mesh that reads
-            that state re-renders to match, whether that means new positions,
-            new rotations, or a shuffled layout.
+            use its click event to drive the scene. It works like any React
+            control: clicking updates state, and every mesh that reads that
+            state re-renders to match. Below, a react-spring animation collapses
+            the doors, the layout reshuffles, and the doors spring back out.
           </p>
           <CodeBlock
             code={`function Scene() {
@@ -154,10 +154,10 @@ export default function Week6Page() {
               <code>{"<ScrollControls>"}</code>
             </Link>{" "}
             makes the canvas container scrollable, with <code>pages</code>{" "}
-            setting how many viewports tall it is, and <code>useScroll</code>{" "}
-            reports how far you’ve scrolled. Read it inside{" "}
-            <code>useFrame</code>, and the animation follows the scroll instead
-            of the clock.
+            setting how many canvas heights it scrolls, and{" "}
+            <code>useScroll</code> reports how far you’ve scrolled. Read it
+            inside <code>useFrame</code>, and the animation follows the scroll
+            instead of the clock.
           </p>
           <CodeBlock
             code={`import { ScrollControls, useScroll } from "@react-three/drei"
@@ -170,7 +170,7 @@ function ScrollCamera() {
     const out = scroll.range(0, 0.6) // back out of the field
     const up = scroll.range(0.4, 0.6) // then climb overhead
 
-    const radius = MathUtils.lerp(0.05, 50, out) // 0: in the middle
+    const radius = MathUtils.lerp(0.05, 50, out) // from the center outward
     const polar = MathUtils.lerp(Math.PI * 0.5, 0.02, up) // level to overhead
     const azimuth = START_ANGLE + scroll.offset * Math.PI
 
@@ -190,12 +190,12 @@ function ScrollCamera() {
             lang="jsx"
           />
           <p>
-            <code>offset</code> maps the whole scroll from 0 to 1. To stage a
-            single move within it, <code>range(from, distance)</code> goes from
-            0 to 1 across a slice, <code>curve</code> ramps the same slice up
-            and back down, and <code>visible</code> returns a boolean you can
-            use to skip work. Below, the doors stay in place while the scroll
-            moves the camera.
+            <code>offset</code> runs from 0 to 1 across the whole scroll. To
+            stage a single move within it, <code>range(from, distance)</code>{" "}
+            goes from 0 to 1 across a slice, <code>curve</code> ramps the same
+            slice up and back down, and <code>visible</code> returns a boolean
+            you can use to skip work. Below, the doors stay in place while the
+            scroll moves the camera.
           </p>
           <Block>
             <ScrollScene />

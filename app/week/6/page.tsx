@@ -340,6 +340,10 @@ function Scene() {
               product.
             </li>
             <li>
+              Ask questions and give feedback—this actually matters more than
+              the presentation itself.
+            </li>
+            <li>
               Drop a link to your project and documentation in the comments.
             </li>
           </ul>

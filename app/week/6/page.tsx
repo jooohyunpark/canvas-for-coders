@@ -236,7 +236,7 @@ function Scene() {
     <Physics gravity={[0, -9.81, 0]}>
       {/* the floor: fixed, so nothing it stops can push it */}
       <RigidBody type="fixed" colliders={false}>
-        <CuboidCollider args={[12, 1, 8]} position={[0, -1, 0]} />
+        <CuboidCollider args={[15, 1, 15]} position={[0, -1, 0]} />
       </RigidBody>
 
       {letters.map((letter) => (

@@ -53,10 +53,9 @@ const randomLetter = (id: number): Letter => ({
 function Ground() {
   return (
     <RigidBody type="fixed" colliders={false}>
-      {/* Half-extents, so this is 60 x 2 x 60 with its top face at y = 0. Wide,
-          because nothing walls the letters in, and thick on purpose: a thin
-          floor is something to fall through. */}
-      <CuboidCollider args={[30, 1, 30]} position={[0, -1, 0]} />
+      {/* Half-extents, so this is 30 x 2 x 30 with its top face at y = 0.
+          Thick on purpose: a thin floor is something to fall through. */}
+      <CuboidCollider args={[15, 1, 15]} position={[0, -1, 0]} />
     </RigidBody>
   )
 }

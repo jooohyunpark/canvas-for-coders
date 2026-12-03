@@ -10,8 +10,8 @@ import { TextScene } from "./_components/text-scene"
 import { HtmlScene } from "./_components/html-scene"
 import { HtmlButtonScene } from "./_components/html-button-scene"
 import { ScrollScene } from "./_components/scroll-scene"
-import { ScrollHtmlScene } from "./_components/scroll-html-scene"
 import { PhysicsScene } from "./_components/physics-scene"
+import { PostprocessingScene } from "./_components/postprocessing-scene"
 import { Block } from "@/components/site/block"
 
 export const metadata: Metadata = {
@@ -201,59 +201,6 @@ function ScrollCamera() {
             <ScrollScene />
           </Block>
 
-          <H3>Scrolling scenes and HTML together</H3>
-          <p>
-            <code>useScroll</code> lets you respond to the scroll.{" "}
-            <Link href="https://drei.docs.pmnd.rs/controls/scroll-controls">
-              <code>{"<Scroll>"}</code>
-            </Link>{" "}
-            handles the movement for you: anything inside it travels with the
-            scroll, so meshes placed a viewport apart arrive one at a time. Add{" "}
-            <code>html</code> and you get a second track of real DOM, moving at
-            the same speed. That’s how you keep copy alongside the object it
-            describes.
-          </p>
-          <CodeBlock
-            code={`import { Scroll, ScrollControls } from "@react-three/drei"
-
-<ScrollControls pages={3} damping={0.2}>
-  {/* 3D track: one box per page, each a viewport below the last */}
-  <Scroll>
-    <group position={[width * 0.25, 0, 0]}>
-      {PAGES.map((page, i) => (
-        <Box key={page.title} {...page} position={[0, -i * height, 0]} />
-      ))}
-    </group>
-  </Scroll>
-
-  {/* DOM track: one block per page, each a canvas tall */}
-  <Scroll html style={{ width: "100%" }}>
-    {PAGES.map((page) => (
-      <div key={page.title} style={{ height }}>
-        <h3>{page.title}</h3>
-        <p>{page.body}</p>
-      </div>
-    ))}
-  </Scroll>
-</ScrollControls>`}
-            lang="jsx"
-          />
-          <p>
-            Mind the units. A page is <code>viewport.height</code> in the 3D
-            track and <code>size.height</code> in the DOM one, both from{" "}
-            <code>useThree</code>. Swap them and the two tracks drift apart the
-            moment the window resizes.
-          </p>
-          <Block>
-            <ScrollHtmlScene />
-          </Block>
-          <p>
-            Keep in mind that this scroll belongs to the container, not the
-            document, so the page’s own scroll won’t drive it. Either give a
-            scroll-driven scene the full viewport, or accept a second scroll
-            area within the page.
-          </p>
-
           <H2>Physics</H2>
           <p>
             <Link href="https://github.com/pmndrs/react-three-rapier">
@@ -317,6 +264,45 @@ function Scene() {
             <PhysicsScene />
           </Block>
 
+          <H2>Post-processing</H2>
+          <p>
+            Post-processing applies effects to the finished frame, the way a
+            filter works on a photo.{" "}
+            <Link href="https://react-postprocessing.docs.pmnd.rs">
+              <code>@react-three/postprocessing</code>
+            </Link>{" "}
+            gives you each effect as a component. Wrap them in{" "}
+            <code>{"<EffectComposer>"}</code>, and they run in order on every
+            frame.
+          </p>
+          <CodeBlock
+            code={`import { Bloom, EffectComposer, Noise } from "@react-three/postprocessing"
+
+<Canvas flat>
+  {DOORS.map((door) => (
+    <Door key={door.color} {...door} />
+  ))}
+
+  <EffectComposer>
+    <Bloom luminanceThreshold={0.05} intensity={1.5} mipmapBlur />
+    <Noise opacity={0.15} />
+  </EffectComposer>
+</Canvas>`}
+            lang="jsx"
+          />
+          <p>
+            <code>{"<Bloom>"}</code> only glows pixels brighter than{" "}
+            <code>luminanceThreshold</code>, so the doors glow and the dark
+            background doesn’t. Brightness here is how bright a color looks, not
+            its raw value: pure green reads far brighter than pure red, and red
+            brighter than blue. <code>{"<Noise>"}</code> then lays film grain
+            over the whole frame. Open the controls below and raise the
+            threshold to watch the doors drop out one at a time.
+          </p>
+          <Block>
+            <PostprocessingScene />
+          </Block>
+
           <H2>Wrapping up</H2>
           <p>
             That’s the last of the material. You now have everything you need to
@@ -335,7 +321,7 @@ function Scene() {
               references, code.
             </li>
             <li>
-              Walk us through your approach, what you learned, and where you’re
+              Walk us through why you made it, your approach, and where you’re
               taking it next. We care more about your process than the finished
               product.
             </li>

@@ -120,6 +120,12 @@ export default function Page() {
                 — physics engine for React Three Fiber
               </li>
               <li>
+                <Link href="https://react-postprocessing.docs.pmnd.rs/">
+                  React Postprocessing
+                </Link>{" "}
+                — post-processing effects for React Three Fiber
+              </li>
+              <li>
                 <Link href="https://gsap.com/">GSAP</Link> — timeline-based
                 animation library
               </li>
@@ -206,6 +212,7 @@ export default function Page() {
               <li>HTML in the scene</li>
               <li>Scroll-driven scenes</li>
               <li>Physics</li>
+              <li>Post-processing</li>
               <li>Wrapping up</li>
             </ul>
 

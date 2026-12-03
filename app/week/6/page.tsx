@@ -291,13 +291,9 @@ function Scene() {
             lang="jsx"
           />
           <p>
-            <code>{"<Bloom>"}</code> only glows pixels brighter than{" "}
-            <code>luminanceThreshold</code>, so the doors glow and the dark
-            background doesn’t. Brightness here is how bright a color looks, not
-            its raw value: pure green reads far brighter than pure red, and red
-            brighter than blue. <code>{"<Noise>"}</code> then lays film grain
-            over the whole frame. Open the controls below and raise the
-            threshold to watch the doors drop out one at a time.
+            <code>{"<Bloom>"}</code> glows anything brighter than{" "}
+            <code>luminanceThreshold</code>, and <code>{"<Noise>"}</code> adds
+            film grain. Raise the threshold below to watch the doors fade out.
           </p>
           <Block>
             <PostprocessingScene />

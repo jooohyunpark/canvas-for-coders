@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils"
 import { Html, OrbitControls, Text3D } from "@react-three/drei"
 import { Canvas } from "@react-three/fiber"
 import { CuboidCollider, Physics, RigidBody } from "@react-three/rapier"
+import { LevaPanel, useControls, useCreateStore } from "leva"
 import { Suspense, useRef, useState } from "react"
 
 const FONT = "/fonts/helvetiker_regular.typeface.json"
@@ -86,6 +87,12 @@ export function PhysicsScene({ className }: { className?: string }) {
   const nextId = useRef(0)
   const pointerStart = useRef<{ x: number; y: number } | null>(null)
 
+  // `debug` draws every collider in the world. The letters use "cuboid", so
+  // what you see around each one is its bounding box, the shape the engine
+  // actually collides, and the floor shows up too.
+  const store = useCreateStore()
+  const { showColliders } = useControls({ showColliders: false }, { store })
+
   // Orbiting the scene ends in a pointer-up too, so measure how far the pointer
   // travelled and only treat one that stayed put as a click.
   const handlePointerUp = (event: React.PointerEvent) => {
@@ -121,7 +128,7 @@ export function PhysicsScene({ className }: { className?: string }) {
         {/* Two things load here: the engine, and the typeface <Text3D> extrudes
             from. Both suspend, so catch them and the rest of the page stays. */}
         <Suspense fallback={null}>
-          <Physics gravity={[0, -9.81, 0]}>
+          <Physics gravity={[0, -9.81, 0]} debug={showColliders}>
             <Ground />
 
             {/* Keyed by id, not index: when the oldest letters drop off the
@@ -154,6 +161,20 @@ export function PhysicsScene({ className }: { className?: string }) {
           enableZoom={false}
         />
       </Canvas>
+
+      {/* Stop the pointer here, or clicking the panel would drop a letter too. */}
+      <div
+        className="absolute top-3 right-3 w-64 cursor-auto"
+        onPointerDown={(event) => event.stopPropagation()}
+        onPointerUp={(event) => event.stopPropagation()}
+      >
+        <LevaPanel
+          store={store}
+          fill
+          collapsed
+          titleBar={{ drag: true, title: "Controls", filter: false }}
+        />
+      </div>
     </div>
   )
 }

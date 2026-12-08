@@ -34,7 +34,7 @@
     "postprocessing": "^6.39.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "shadcn": "^4.23.0",
+    "shadcn": "^4.24.1",
     "shiki": "^4.6.0",
     "tailwind-merge": "^3.7.0",
     "three": "^0.184.0",

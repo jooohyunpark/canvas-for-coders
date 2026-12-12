@@ -18,13 +18,15 @@ export default function Page() {
             </p>
             <blockquote>The web browser is a 21st-century canvas.</blockquote>
             <p>
-              In this course, we’ll explore creative expression on the web using
-              Three.js. You’ll learn to think in three dimensions, prototype
-              concepts, and transform ideas into interactive 3D experiences.
+              In this course, we’ll explore creative expression on the web
+              primarily using Three.js. We’ll learn to think in three
+              dimensions, prototype concepts, and turn ideas into interactive
+              experiences. Each week covers a different topic, using agentic
+              coding workflows to iterate and build.
             </p>
             <p>
-              Bring your curiosity, your questions, and whatever you’ve been
-              itching to make. I’m excited to build with you.
+              Bring your curiosity, your questions, and the ideas you’ve been
+              wanting to make. I’m excited to build them with you.
             </p>
             <p>— Joohyun</p>
           </Article>
